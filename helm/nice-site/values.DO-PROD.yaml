@@ -1,0 +1,19 @@
+replicaCount: 2
+environment: QA
+nodeEnv: production
+
+ingress:
+  className: 'traefik'
+  annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: 'websecure'
+    traefik.ingress.kubernetes.io/router.tls: 'true'
+    traefik.ingress.kubernetes.io/router.middlewares: 'global-authorized-ips@kubernetescrd'
+  hosts:
+    - host: nice.com.jm
+      paths:
+        - path: /
+          pathtype: prefix
+  tls:
+    - secretName: certs-nice-com-jm
+      hosts:
+        - nice.com.jm

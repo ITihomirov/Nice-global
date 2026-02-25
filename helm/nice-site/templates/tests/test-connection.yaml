@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: "{{ include "nice-site.fullname" . }}-test-connection"
+  labels:
+    {{- include "nice-site.labels" . | nindent 4 }}
+  annotations:
+    "helm.sh/hook": test
+spec:
+  containers:
+    - name: wget
+      image: busybox
+      command: ['wget']
+      args: ['{{ include "nice-site.fullname" . }}:{{ .Values.service.externalPort }}']
+  restartPolicy: Never

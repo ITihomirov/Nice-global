@@ -1,0 +1,9 @@
+.env
+.git
+.gitignore
+.next/
+bin/
+dist
+helm/
+node_modules/
+*.md
